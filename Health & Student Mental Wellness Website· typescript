@@ -1,0 +1,71 @@
+import React, { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+export default function HealthWellnessApp() {
+  const [symptom, setSymptom] = useState("");
+
+  return (
+    <div className="min-h-screen bg-slate-50 p-6">
+      <header className="mb-8 text-center">
+        <h1 className="text-3xl font-bold text-slate-800">Health & Student Mental Wellness</h1>
+        <p className="text-slate-600 mt-2">Symptom guidance • Mental health support • Student care</p>
+      </header>
+
+      <div className="grid gap-6 md:grid-cols-3">
+        {/* Symptom Checker */}
+        <Card className="rounded-2xl shadow">
+          <CardContent className="p-4">
+            <h2 className="text-xl font-semibold mb-2">Symptom Checker</h2>
+            <Input
+              placeholder="Enter a symptom (e.g. headache, stress)"
+              value={symptom}
+              onChange={(e) => setSymptom(e.target.value)}
+            />
+            <Button className="mt-4 w-full">Check Symptoms</Button>
+            <p className="text-xs text-slate-500 mt-3">Not a medical diagnosis</p>
+          </CardContent>
+        </Card>
+
+        {/* Disease Library */}
+        <Card className="rounded-2xl shadow">
+          <CardContent className="p-4">
+            <h2 className="text-xl font-semibold mb-2">Disease Information</h2>
+            <p className="text-slate-600 text-sm">
+              Learn about common diseases, causes, symptoms, and prevention.
+            </p>
+            <Button variant="outline" className="mt-4 w-full">Explore Diseases</Button>
+          </CardContent>
+        </Card>
+
+        {/* Mental Health */}
+        <Card className="rounded-2xl shadow">
+          <CardContent className="p-4">
+            <h2 className="text-xl font-semibold mb-2">Student Mental Health</h2>
+            <p className="text-slate-600 text-sm mb-3">
+              Support for stress, anxiety, exams, sleep, and emotional wellbeing.
+            </p>
+
+            <div className="space-y-2 text-sm text-slate-700">
+              <p><strong>Quick Self-Test (Stress & Anxiety)</strong></p>
+              <ul className="list-disc list-inside">
+                <li>Feeling nervous or anxious often</li>
+                <li>Trouble sleeping or relaxing</li>
+                <li>Difficulty concentrating on studies</li>
+                <li>Feeling overwhelmed or low</li>
+              </ul>
+            </div>
+
+            <Button variant="outline" className="mt-4 w-full">Take Mental Health Test</Button>
+            <p className="text-xs text-slate-500 mt-2">Anonymous • Not a diagnosis</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <footer className="mt-10 text-center text-sm text-slate-500">
+        ⚠️ This platform provides information only. For emergencies, contact a medical professional.
+      </footer>
+    </div>
+  );
+}
